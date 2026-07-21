@@ -1,5 +1,10 @@
 package com.klef.soa.entity;
 
+import java.time.LocalDateTime;
+
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -19,7 +24,6 @@ public class Patient {
 	private String name;
 	@Column(length = 10, nullable = false)
 	private String gender;
-	
 	@Column(name = "pemail",length = 100, nullable = false, unique = true)
 	private String email;
 	@Column(length = 20, nullable = false)
@@ -31,6 +35,23 @@ public class Patient {
 	@Column(nullable = false)
 	private String location;
 	private String remarks;
+	@CreationTimestamp
+	private LocalDateTime createdAt;
+	public LocalDateTime getCreatedAt() {
+		return createdAt;
+	}
+	public void setCreatedAt(LocalDateTime createdAt) {
+		this.createdAt = createdAt;
+	}
+	public LocalDateTime getUpdatedAt() {
+		return updatedAt;
+	}
+	public void setUpdatedAt(LocalDateTime updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
 	
 	
 	public long getPid() {

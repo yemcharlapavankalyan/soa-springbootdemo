@@ -6,4 +6,5 @@ public interface PatientService {
 	
 	Patient addPatient(Patient patient);
 	List<Patient> displayAllPatient();
+	Patient updatePatient(Patient p);
 }
