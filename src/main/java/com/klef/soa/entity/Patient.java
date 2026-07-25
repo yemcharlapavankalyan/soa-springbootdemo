@@ -37,6 +37,9 @@ public class Patient {
 	private String remarks;
 	@CreationTimestamp
 	private LocalDateTime createdAt;
+	@UpdateTimestamp
+	private LocalDateTime updatedAt;
+	
 	public LocalDateTime getCreatedAt() {
 		return createdAt;
 	}
@@ -50,8 +53,6 @@ public class Patient {
 		this.updatedAt = updatedAt;
 	}
 
-	@UpdateTimestamp
-	private LocalDateTime updatedAt;
 	
 	
 	public long getPid() {
